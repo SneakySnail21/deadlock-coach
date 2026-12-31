@@ -5,6 +5,7 @@ using ValveResourceFormat.ResourceTypes;
 
 // dump <file>...                             prints compiled layouts as XML
 // tree <file>                                prints the raw layout tree as JSON
+// new <any.vxml_c> <out.laco> <style>...        writes a layout with one empty panel and these styles
 // hook <in.vxml_c> <out.laco> <style> <script>   adds a style and a script, writes the new layout block
 switch (args[0]) {
 	case "dump":
@@ -16,6 +17,22 @@ switch (args[0]) {
 	case "tree": {
 		using var r = Open(args[1]);
 		Console.WriteLine(JsonSerializer.Serialize(Plain(Laco(r).Data.Root), new JsonSerializerOptions { WriteIndented = true }));
+		break;
+	}
+	case "new": {
+		using var r = Open(args[1]);
+		var laco = Laco(r);
+		var children = laco.Data.Root["m_AST"]["m_pRoot"]["vecChildren"];
+		children.Clear();
+		foreach (var style in args.Skip(3)) Put(children, "STYLES", 0, Include(style));
+		var panel = KVObject.ListCollection();
+		panel.Add("eType", "PANEL");
+		panel.Add("name", "Panel");
+		panel.Add("vecChildren", KVObject.Array([Attribute("class", "CoachRoot"), Attribute("hittest", "false")]));
+		panel.Add("sourceLineColumn", Line());
+		children.Add(panel);
+		using var o = File.Create(args[2]);
+		laco.Serialize(o);
 		break;
 	}
 	case "hook": {
@@ -39,6 +56,17 @@ static Resource Open(string path) {
 }
 
 static KVObject Line() => KVObject.Array([1, 1]);
+
+static KVObject Attribute(string name, string text) {
+	var value = KVObject.ListCollection();
+	value.Add("eType", "PANEL_ATTRIBUTE_VALUE");
+	value.Add("name", text);
+	var attribute = KVObject.ListCollection();
+	attribute.Add("eType", "PANEL_ATTRIBUTE");
+	attribute.Add("name", name);
+	attribute.Add("child", value);
+	return attribute;
+}
 
 static KVObject Include(string path) {
 	var reference = KVObject.ListCollection();

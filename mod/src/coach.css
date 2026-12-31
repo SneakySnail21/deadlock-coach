@@ -1,36 +1,99 @@
-#CoachButton { margin-left: 24px; padding: 7px 18px; background-color: #c08414; border-radius: 4px; vertical-align: center; }
-#CoachButton:hover { background-color: #d99a24; }
-#CoachButton Label { color: #15100a; font-size: 20px; }
-#CoachShade { width: 100%; height: 100%; background-color: #000000b8; z-index: 900; }
-#CoachPanel { width: 1180px; height: 860px; horizontal-align: center; vertical-align: center; background-color: #141210; border: 1px solid #4a4238; border-radius: 8px; flow-children: down; }
-#CoachPanel Label { color: #f0ebe2; font-size: 21px; }
-#CoachPanel Label.quiet { color: #a89f92; }
-#CoachPanel Label.small { font-size: 18px; }
-.CoachHead { width: 100%; padding: 26px 34px 20px 34px; flow-children: right; border-bottom: 1px solid #38322b; }
-.CoachBar { width: 6px; height: 46px; margin-right: 16px; background-color: #c4563f; border-radius: 3px; vertical-align: center; }
+.CoachRoot { width: 100%; height: 100%; }
+.CoachRoot Label { color: #f0ebe2; font-size: 20px; }
+.CoachRoot Label.small { font-size: 17px; }
+.CoachRoot Label.quiet { color: #a89f92; }
+.CoachRoot Label.title { font-size: 34px; margin-right: 26px; vertical-align: center; }
+.CoachRoot Label.fact { margin-right: 24px; vertical-align: center; }
+.CoachRoot Label.head { font-size: 25px; margin-bottom: 12px; }
+.CoachRoot Label.sub { font-size: 21px; color: #e3a736; margin-top: 16px; margin-bottom: 6px; }
+.CoachRoot Label.tipTitle { font-size: 23px; color: #e3a736; margin-bottom: 4px; }
+.CoachRoot .toRight { horizontal-align: right; }
+
+.CoachShade { background-color: #000000b8; z-index: 900; }
+.CoachBox { width: 1240px; height: 900px; horizontal-align: center; vertical-align: center; background-color: #141210; border: 1px solid #4a4238; border-radius: 8px; flow-children: down; }
+.CoachTop { width: 100%; height: 64px; padding: 0px 24px; flow-children: right; border-bottom: 1px solid #38322b; }
+.CoachTab { height: 100%; padding: 0px 18px; margin-right: 6px; border-bottom: 3px solid transparent; }
+.CoachTab Label { vertical-align: center; font-size: 22px; color: #a89f92; }
+.CoachTab:hover Label { color: #f0ebe2; }
+.CoachTab.on { border-bottom: 3px solid #e3a736; }
+.CoachTab.on Label { color: #f0ebe2; }
+.CoachTopGap { width: fill-parent-flow( 1.0 ); height: 1px; }
+.CoachClose, .CoachPlain { vertical-align: center; padding: 8px 16px; background-color: #2a2520; border-radius: 4px; }
+.CoachClose:hover, .CoachPlain:hover { background-color: #403830; }
+.CoachGold { padding: 8px 18px; background-color: #c08414; border-radius: 4px; }
+.CoachGold:hover { background-color: #d99a24; }
+.CoachRoot .CoachGold Label { color: #15100a; }
+.CoachLink { margin-top: 6px; }
+.CoachRoot .CoachLink Label { font-size: 18px; color: #e3a736; }
+.CoachRoot .CoachLink:hover Label { color: #f0ebe2; }
+.CoachBody { width: 100%; height: fill-parent-flow( 1.0 ); flow-children: down; }
+
+.CoachNote { width: 760px; horizontal-align: center; margin-top: 240px; flow-children: down; }
+.CoachNote Label { horizontal-align: center; text-align: center; }
+.CoachNote .CoachGold { horizontal-align: center; margin-top: 22px; }
+
+.CoachHead { width: 100%; padding: 20px 34px 14px 34px; flow-children: right; }
+.CoachBar { width: 6px; height: 42px; margin-right: 16px; background-color: #c4563f; border-radius: 3px; vertical-align: center; }
 .CoachBar.won { background-color: #2f9e8f; }
-#CoachPanel Label.title { font-size: 38px; margin-right: 26px; vertical-align: center; }
-#CoachPanel Label.fact { margin-right: 24px; vertical-align: center; }
-.CoachClose { horizontal-align: right; vertical-align: center; padding: 8px 16px; background-color: #2a2520; border-radius: 4px; }
-.CoachClose:hover { background-color: #403830; }
-.CoachBody { width: 100%; height: fill-parent-flow( 1.0 ); padding: 24px 34px; flow-children: right; }
-.CoachLeft { width: 54%; height: 100%; padding-right: 34px; flow-children: down; }
+.CoachGoal { width: 1172px; margin: 0px 34px 4px 34px; padding: 10px 16px; background-color: #2a2520; border-left: 4px solid #c4563f; }
+.CoachGoal.met { border-left: 4px solid #2f9e8f; }
+
+.CoachCols { width: 100%; height: fill-parent-flow( 1.0 ); padding: 14px 34px 0px 34px; flow-children: right; }
+.CoachLeft { width: 54%; height: 100%; padding-right: 34px; flow-children: down; overflow: squish scroll; }
 .CoachRight { width: 46%; height: 100%; flow-children: down; }
-#CoachPanel Label.head { font-size: 25px; margin-bottom: 14px; }
-.CoachTip { width: 100%; flow-children: down; margin-bottom: 24px; }
-#CoachPanel Label.tipTitle { font-size: 24px; color: #e3a736; margin-bottom: 4px; }
-.CoachRow { width: 100%; flow-children: down; margin-bottom: 15px; }
-.CoachRowTop { width: 100%; }
-#CoachPanel Label.value { horizontal-align: right; }
+.CoachTip { width: 100%; flow-children: down; margin-bottom: 22px; }
+.CoachRow { width: 100%; flow-children: down; margin-bottom: 14px; }
+.CoachLine { width: 100%; }
 .CoachTrack { width: 100%; height: 10px; margin-top: 6px; background-color: #2f2a24; border-radius: 5px; }
 .CoachUsual { width: 50%; height: 100%; margin-left: 25%; background-color: #5b5348; }
 .CoachDot { width: 16px; height: 10px; background-color: #e3a736; border-radius: 5px; }
-.CoachNote { width: 760px; horizontal-align: center; margin-top: 200px; flow-children: down; }
-.CoachNote Label { horizontal-align: center; text-align: center; }
-.CoachAgain { padding: 8px 18px; background-color: #c08414; border-radius: 4px; }
-.CoachNote .CoachAgain { horizontal-align: center; margin-top: 22px; }
-.CoachAgain:hover { background-color: #d99a24; }
-#CoachPanel .CoachAgain Label { color: #15100a; }
-.CoachFoot { width: 100%; padding: 16px 34px; border-top: 1px solid #38322b; }
-.CoachFoot Label { vertical-align: center; }
-.CoachFoot .CoachAgain { horizontal-align: right; vertical-align: center; }
+.CoachFoot { width: 100%; padding: 12px 34px 16px 34px; flow-children: right; border-top: 1px solid #38322b; }
+.CoachFoot Label { width: fill-parent-flow( 1.0 ); vertical-align: center; }
+.CoachFoot .CoachGold Label { width: fit-children; }
+
+.CoachChart { width: 100%; height: 250px; padding: 0px 34px 14px 34px; flow-children: right; }
+.CoachPicks { width: 230px; flow-children: down; margin-right: 26px; }
+.CoachChip { width: 100%; padding: 8px 12px; margin-bottom: 4px; border-radius: 4px; }
+.CoachRoot .CoachChip Label { font-size: 18px; color: #a89f92; }
+.CoachChip:hover { background-color: #2a2520; }
+.CoachChip.on { background-color: #38322b; }
+.CoachRoot .CoachChip.on Label { color: #f0ebe2; }
+.CoachPlot { width: fill-parent-flow( 1.0 ); height: 100%; flow-children: down; }
+.CoachBars { width: 100%; height: fill-parent-flow( 1.0 ); margin-top: 10px; flow-children: right; border-bottom: 1px solid #5b5348; }
+.CoachSlot { height: 100%; padding: 0px 3px; }
+.CoachSlot:hover { background-color: #2a2520; }
+.CoachColumn { width: 100%; max-width: 34px; horizontal-align: center; vertical-align: bottom; background-color: #c4563f; border-radius: 4px 4px 0px 0px; }
+.CoachColumn.won { background-color: #2f9e8f; }
+
+.CoachList { width: 100%; height: fill-parent-flow( 1.0 ); padding: 0px 34px 16px 34px; flow-children: down; overflow: squish scroll; }
+.CoachNames { width: 100%; padding: 0px 34px 6px 56px; flow-children: right; }
+.CoachMatch { width: 100%; height: 46px; flow-children: right; border-bottom: 1px solid #2a2520; }
+.CoachMatch:hover { background-color: #2a2520; }
+.CoachMatch Label { vertical-align: center; }
+.CoachMatch .CoachBar { height: 28px; }
+.c1 { width: 210px; }
+.c2 { width: 150px; }
+.c3 { width: 130px; }
+.c4 { width: 130px; }
+.c5 { width: 100px; }
+.c6 { width: 180px; }
+.CoachRoot Label.c7 { width: fill-parent-flow( 1.0 ); text-align: right; margin-right: 14px; font-size: 18px; color: #e3a736; }
+
+.CoachActive { width: 1172px; margin: 22px 34px 6px 34px; padding: 14px 20px; background-color: #2a2520; border-left: 4px solid #e3a736; flow-children: right; }
+.CoachActive.empty { border-left: 4px solid #5b5348; }
+.CoachActiveText { width: fill-parent-flow( 1.0 ); flow-children: down; }
+.CoachLessons { width: 440px; height: 100%; margin-right: 34px; flow-children: down; overflow: squish scroll; }
+.CoachItem { width: 100%; padding: 11px 14px; margin-bottom: 4px; border-radius: 4px; }
+.CoachItem:hover { background-color: #2a2520; }
+.CoachItem.on { background-color: #38322b; }
+.CoachItem Label { vertical-align: center; }
+.CoachLesson { width: fill-parent-flow( 1.0 ); height: 100%; flow-children: down; overflow: squish scroll; }
+.CoachLesson .CoachGold { margin-top: 18px; }
+.CoachStep { width: 100%; margin-bottom: 7px; flow-children: right; }
+.CoachPoint { width: 7px; height: 7px; margin: 10px 12px 0px 2px; background-color: #e3a736; border-radius: 4px; }
+.CoachStep Label { width: fill-parent-flow( 1.0 ); }
+
+.CoachToast { width: 440px; height: fit-children; horizontal-align: right; vertical-align: top; margin: 130px 34px 0px 0px; padding: 16px 20px; background-color: #141210f5; border: 1px solid #4a4238; border-radius: 6px; flow-children: down; z-index: 800; opacity: 0; transition-property: opacity; transition-duration: 0.3s; }
+.CoachToast.in { opacity: 1; }
+.CoachToast .CoachGold { margin-top: 12px; }
+.CoachToast .small { margin-top: 8px; }

@@ -25,7 +25,7 @@ window.TEXT = {
 
   souls_title: ["Души по ходу матча", "Souls over the match"], me: ["Вы", "You"], team: ["Ваша команда, среднее", "Your team, average"], enemy: ["Противники, среднее", "Enemies, average"], death_mark: ["Ваша смерть", "Your death"],
   show_numbers: ["Показать числа", "Show the numbers"], time: ["Время", "Time"],
-  compare_title: ["Сравнение с игроками на {hero}", "Compared with players on {hero}"], compare_text: ["Матчи похожей длины за последние 30 дней. Полоса — обычный уровень, половина игроков находится внутри неё.", "Matches of similar length over the last 30 days. The band is the usual level: half of all players are inside it."],
+  compare_title: ["{hero}: сравнение с другими игроками", "{hero}: compared with other players"], compare_text: ["Матчи похожей длины за последние 30 дней. Полоса — обычный уровень, половина игроков находится внутри неё.", "Matches of similar length over the last 30 days. The band is the usual level: half of all players are inside it."],
   better: ["лучше, чем у {n}%", "better than {n}%"], usual: ["обычно {v}", "usually {v}"],
   deaths_title: ["Разбор смертей", "Your deaths"], deaths_none: ["Вы ни разу не погибли.", "You didn't die once."], killer: ["убийца — {hero}", "killed by {hero}"], took: ["бой длился {n} с", "the fight lasted {n} s"], near: ["рядом союзников: {a}, врагов: {e}", "allies nearby: {a}, enemies: {e}"], respawn: ["возрождение {n} с", "respawn {n} s"],
   tag_alone: ["без союзников", "no allies"], tag_outnumbered: ["в меньшинстве", "outnumbered"], tag_burst: ["убит очень быстро", "killed very fast"], tag_early: ["на линии", "in lane"],

@@ -11,6 +11,12 @@ for (const name of LAYOUTS) {
   execFileSync(process.env.DOTNET || "dotnet", [root + "/build/layout/layout.dll", "hook", tmp + ".in", tmp + ".laco", "panorama/styles/deadlock_coach.vcss_c", "panorama/scripts/deadlock_coach.vjs_c"], { stdio: "inherit" });
   files[file] = v.resource(3, [["RED2", v.block(lay, "RED2")], ["DATA", v.block(lay, "DATA")], ["LaCo", fs.readFileSync(tmp + ".laco")]]);
 }
+// The mod's own window: an empty panel that brings the game's base styles and ours.
+{
+  const lay = game.read("panorama/layout/citadel_dashboard_footer_bar.vxml_c"), tmp = root + "/build/deadlock_coach";
+  execFileSync(process.env.DOTNET || "dotnet", [root + "/build/layout/layout.dll", "new", root + "/build/citadel_dashboard_footer_bar.in", tmp + ".laco", "panorama/styles/citadel_base_styles.vcss_c", "panorama/styles/deadlock_coach.vcss_c"], { stdio: "inherit" });
+  files["panorama/layout/deadlock_coach.vxml_c"] = v.resource(3, [["RED2", v.block(lay, "RED2")], ["DATA", v.block(lay, "DATA")], ["LaCo", fs.readFileSync(tmp + ".laco")]]);
+}
 files["panorama/styles/deadlock_coach.vcss_c"] = v.resource(3, [["RED2", v.block(css, "RED2")], ["DATA", v.text(fs.readFileSync(root + "/src/coach.css", "utf8"))]]);
 files["panorama/scripts/deadlock_coach.vjs_c"] = v.resource(4, [["RED2", v.block(css, "RED2")], ["DATA", fs.readFileSync(process.argv[2])]]);
 v.write(process.argv[3], files);

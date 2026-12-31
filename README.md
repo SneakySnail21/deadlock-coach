@@ -1,8 +1,8 @@
 # Deadlock Coach
 
-Мод для Deadlock: разбор матча и советы новичкам прямо в игре. На русском и английском. Пока в разработке, выпуска ещё нет.
+Мод для Deadlock: разбор после матча, история матчей и курс для новичков прямо в игре. На русском и английском. Пока в разработке, выпуска ещё нет.
 
-A Deadlock mod: match reviews and tips for new players, right inside the game. In Russian and English. Work in progress, not released yet.
+A Deadlock mod: a review after each match, match history and a course for new players, right inside the game. In Russian and English. Work in progress, not released yet.
 
 ## Что где лежит / What is where
 
@@ -24,6 +24,8 @@ cd engine
 node fixtures.mjs
 cargo test
 cargo build --release --target wasm32-unknown-unknown
+cd ..
+node tests/page.mjs
 ```
 
 ```sh
