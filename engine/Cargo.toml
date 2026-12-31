@@ -1,0 +1,21 @@
+[package]
+name = "deadlock-coach"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+dmm-plugin-sdk = { git = "https://github.com/deadlock-mod-manager/deadlock-mod-manager", rev = "2081a34" }
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true
+panic = "abort"
+
+[workspace]
