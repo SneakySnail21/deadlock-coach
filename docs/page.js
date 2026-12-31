@@ -47,6 +47,14 @@
       document.title = ["DC", m[1], i, pieces, text.slice(i * PIECE, (i + 1) * PIECE)].join("|");
       await new Promise((r) => setTimeout(r, GAP));
     }
+    catchUp();
+  }
+  // After the answer is out, quietly save a few earlier matches, so the history fills up by itself.
+  async function catchUp() {
+    if (catchUp.busy) return;
+    catchUp.busy = true;
+    try { const call = await engine; for (let i = 0; i < 30; i++) { if (!(await call("status")).queue.some((q) => q.wait <= 0)) break; await call("tick", null); await new Promise((r) => setTimeout(r, 1500)); } } catch { /* next time */ }
+    catchUp.busy = false;
   }
   addEventListener("hashchange", answer);
   answer();
