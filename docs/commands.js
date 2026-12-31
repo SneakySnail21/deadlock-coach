@@ -48,7 +48,8 @@ globalThis.createCommands = function (call, store, now = () => Date.now() / 1000
       if (!n.review || n.review.matchId !== top.id) return { fresh: false, waiting: true };
       return { fresh: true, review: slim(n.review) };
     },
-    async seen() { const top = (await list())[0]; if (top) store.set("seen", String(top.start)); return {}; },
+    // The player has read this match's review. Only up to it: a newer match may still be waiting for its data.
+    async seen(id) { const m = (await list()).find((x) => x.id === Number(id)); if (m) store.set("seen", String(Math.max(m.start, Number(store.get("seen") || 0)))); return {}; },
   };
 
   return async function run(account, command, argument) {

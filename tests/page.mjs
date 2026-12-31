@@ -45,7 +45,14 @@ const tests = {
     assert.equal((await w.run("fresh")).fresh, false, "old matches are not news");
     w.finish(ids[5]); const early = await w.run("fresh"); assert.deepEqual([early.fresh, early.waiting], [false, true]);
     w.ready.add(ids[5]); const now = await w.run("fresh"); assert.equal(now.fresh, true); assert.equal(now.review.matchId, Number(ids[5]));
-    await w.run("seen"); assert.equal((await w.run("fresh")).fresh, false);
+    await w.run("seen", ids[5]); assert.equal((await w.run("fresh")).fresh, false);
+  },
+  async "opening an older review does not hide the news about a match still without data"() {
+    const w = world(ids.slice(0, 5)); await w.run("fresh"); w.finish(ids[5]);
+    const shown = await w.run("latest"); assert.equal(shown.review.matchId, Number(ids[4])); await w.run("seen", shown.review.matchId);
+    w.ready.add(ids[5]); const now = await w.run("fresh"); assert.equal(now.fresh, true); assert.equal(now.review.matchId, Number(ids[5]));
+    await w.run("seen", now.review.matchId); assert.equal((await w.run("fresh")).fresh, false);
+    await w.run("seen", ids[0]); assert.equal((await w.run("fresh")).fresh, false, "an old match does not turn the clock back");
   },
   async "a match from yesterday is not announced"() { const w = world(ids.slice(0, 5)); await w.run("fresh"); w.finish(ids[5]); w.ready.add(ids[5]); w.clock += 86400; assert.equal((await w.run("fresh")).fresh, false); },
   async "without a connection saved matches still open"() { const w = world(ids); await w.run("latest"); w.online = false; const r = await w.run("latest"); assert.equal(r.review.matchId, Number(ids.at(-1))); assert.equal(r.problem, "network_error"); },

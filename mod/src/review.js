@@ -1,6 +1,6 @@
 function showReview(ready) {
   if (ready) return drawReview(ready, null);
-  load("latest", "", (v) => { drawReview(v.review, v); ask("seen", "", () => {}); mark(false); }, () => showReview());
+  load("latest", "", (v) => { drawReview(v.review, v); ask("seen", v.review.matchId, () => {}); if (!news || news.matchId === v.review.matchId) mark(false); }, () => showReview());
 }
 const showMatch = (id) => load("open", id, (v) => drawReview(v.review, null), () => showMatch(id));
 
