@@ -9,6 +9,8 @@ A Deadlock mod: match reviews and tips for new players, right inside the game. I
 - `docs/`: служебная страница, которую мод открывает внутри игры. Она загружает матчи с [deadlock-api.com](https://deadlock-api.com) и разбирает их. / The helper page the mod opens inside the game. It loads matches from deadlock-api.com and reviews them.
 - `engine/`: анализ матчей на Rust, из него собран `docs/coach.wasm`. / The review engine in Rust that `docs/coach.wasm` is built from.
 
+- `mod/`: сам мод: экраны, тексты и сборка файла VPK. / The mod itself: screens, texts and the VPK build.
+
 ## Данные / Data
 
 Страница отправляет сервису deadlock-api.com номер аккаунта и номера матчей. Разборы хранятся только на компьютере игрока. Счётчиков посещений и рекламы нет.
@@ -22,6 +24,13 @@ cd engine
 node fixtures.mjs
 cargo test
 cargo build --release --target wasm32-unknown-unknown
+```
+
+```sh
+cd mod
+dotnet build tools/layout -o build/layout
+node tools/bundle.cjs build/mod.js
+node tools/build.cjs build/mod.js build/pak01_dir.vpk
 ```
 
 ## Лицензия / License

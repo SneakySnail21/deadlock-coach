@@ -2,3 +2,5 @@ target/
 fixtures/
 node_modules/
 /mod/build/
+bin/
+obj/
