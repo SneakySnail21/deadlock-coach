@@ -1,3 +1,9 @@
 body { margin: 0; background: #141210; color: #f0ebe2; font: 17px/1.55 "Segoe UI", system-ui, sans-serif; }
 main { max-width: 640px; margin: 12vh auto; padding: 0 24px; }
 h1 { border-left: 5px solid #c08414; padding-left: 14px; }
+h2 { margin-top: 2.4em; }
+a { color: #e3a736; }
+.get { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; }
+.button { padding: 10px 18px; background: #c08414; color: #15100a; border-radius: 4px; text-decoration: none; }
+.button:hover { background: #d99a24; }
+a:focus-visible { outline: 2px solid #f0ebe2; outline-offset: 3px; }

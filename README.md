@@ -1,8 +1,8 @@
 # Deadlock Coach
 
-Мод для Deadlock: разбор после матча, история матчей и курс для новичков прямо в игре. На русском и английском. Пока в разработке, выпуска ещё нет.
+Мод для Deadlock: разбор после матча, история матчей и курс для новичков прямо в игре. На русском и английском. Тестовая версия 0.2: [установить или скачать](https://sneakysnail21.github.io/deadlock-coach/).
 
-A Deadlock mod: a review after each match, match history and a course for new players, right inside the game. In Russian and English. Work in progress, not released yet.
+A Deadlock mod: a review after each match, match history and a course for new players, right inside the game. In Russian and English. Test version 0.2: [install or download](https://sneakysnail21.github.io/deadlock-coach/).
 
 ## Что где лежит / What is where
 
@@ -10,6 +10,12 @@ A Deadlock mod: a review after each match, match history and a course for new pl
 - `engine/`: анализ матчей на Rust, из него собран `docs/coach.wasm`. / The review engine in Rust that `docs/coach.wasm` is built from.
 
 - `mod/`: сам мод: экраны, тексты и сборка файла VPK. / The mod itself: screens, texts and the VPK build.
+
+- `docs/source/`: источник для Deadlock Mod Manager, его пишет `make-source.mjs`. / The Deadlock Mod Manager source, written by `make-source.mjs`.
+
+## ИИ / AI
+
+Мод сделан с помощью Claude (Anthropic): он написал почти весь код, интерфейс и тексты. / Made with Claude (Anthropic), which wrote nearly all of the code, interface and texts.
 
 ## Данные / Data
 

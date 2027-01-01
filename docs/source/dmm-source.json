@@ -1,0 +1,24 @@
+{
+  "format": "dmm-source",
+  "protocolVersion": "1.0",
+  "sourceId": "deadlock-coach",
+  "name": "Deadlock Coach",
+  "gameId": "deadlock",
+  "homepageUrl": "https://sneakysnail21.github.io/deadlock-coach/",
+  "description": "Match reviews, match history and a course for new players, in English and Russian. Test version, made with Claude (AI).",
+  "catalog": {
+    "kind": "static",
+    "indexUrl": "./catalog.json"
+  },
+  "networkOrigins": {
+    "api": [
+      "https://sneakysnail21.github.io"
+    ],
+    "downloads": [
+      "https://sneakysnail21.github.io"
+    ],
+    "media": [
+      "https://sneakysnail21.github.io"
+    ]
+  }
+}

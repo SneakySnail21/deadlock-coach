@@ -1,0 +1,12 @@
+{
+  "snapshotId": "0.2-1",
+  "items": [
+    {
+      "id": "deadlock-coach",
+      "title": "Deadlock Coach",
+      "availability": "available",
+      "isNsfw": false,
+      "detailUrl": "./mods/deadlock-coach.json"
+    }
+  ]
+}

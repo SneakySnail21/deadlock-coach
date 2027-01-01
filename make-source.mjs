@@ -1,0 +1,9 @@
+// Writes the mod manager's source documents for one version. Usage: node make-source.mjs <version> <content revision>
+import fs from "node:fs"; import { createHash } from "node:crypto";
+const [version, revision] = process.argv.slice(2), dir = new URL("docs/source/", import.meta.url), origin = "https://sneakysnail21.github.io", file = `deadlock-coach-${version}.vpk`;
+const bytes = fs.readFileSync(new URL("files/" + file, dir)), put = (name, value) => fs.writeFileSync(new URL(name, dir), JSON.stringify(value, null, 2) + "\n");
+const listing = { id: "deadlock-coach", title: "Deadlock Coach", availability: "available", isNsfw: false };
+put("dmm-source.json", { format: "dmm-source", protocolVersion: "1.0", sourceId: "deadlock-coach", name: "Deadlock Coach", gameId: "deadlock", homepageUrl: origin + "/deadlock-coach/", description: "Match reviews, match history and a course for new players, in English and Russian. Test version, made with Claude (AI).", catalog: { kind: "static", indexUrl: "./catalog.json" }, networkOrigins: { api: [origin], downloads: [origin], media: [origin] } });
+put("catalog.json", { snapshotId: revision, items: [{ ...listing, detailUrl: "./mods/deadlock-coach.json" }] });
+put("mods/deadlock-coach.json", { ...listing, description: fs.readFileSync(new URL("description.md", dir), "utf8"), descriptionFormat: "markdown", author: "SneakySnail21", contentType: "hud", tags: ["review", "stats", "beginner", "course", "history"], homepageUrl: origin + "/deadlock-coach/", images: ["review-en", "history-en", "course-en", "review-ru"].map((n) => `../images/${n}.png`),
+  release: { id: "release-" + version, contentRevision: revision, version, artifacts: [{ id: "deadlock-coach-vpk", filename: file, format: "vpk", download: { url: "../files/" + file }, size: bytes.length, hashes: { sha256: createHash("sha256").update(bytes).digest("hex") } }], installation: { mode: "manual" } } });
